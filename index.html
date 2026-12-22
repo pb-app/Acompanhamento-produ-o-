@@ -87,8 +87,7 @@
                 <div><label>Turno</label>
                     <select id="turno" required>
                         <option value="">Selecione</option>
-                        <option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option>
-                        <option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option>
+                        <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
                         <option>Turno 2 (5x2)</option>
                     </select>
                 </div>
@@ -122,8 +121,7 @@
                 <div><label>Turno</label>
                     <select id="turnoOperador" required>
                         <option value="">Selecione</option>
-                        <option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option>
-                        <option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option>
+                        <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
                         <option>Turno 2 (5x2)</option>
                     </select>
                 </div>
@@ -148,9 +146,9 @@
                 </select>
                 <select id="filtroTurno">
                     <option value="">Todos os Turnos</option>
-                    <option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option>
-                    <option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option>
+                    <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
                     <option>Turno 2 (5x2)</option>
+                    <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
                 </select>
                 <input type="text" id="filtroMaquina" placeholder="Máquina..." list="listaMaquinasFiltro" />
                 <datalist id="listaMaquinasFiltro"></datalist>
@@ -182,9 +180,9 @@
                 </select>
                 <select id="dashFiltroTurno">
                     <option value="">Todos os Turnos</option>
-                    <option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option>
-                    <option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option>
+                    <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
                     <option>Turno 2 (5x2)</option>
+                    <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
                 </select>
                 <input type="text" id="dashFiltroMaquina" placeholder="Máquina..." list="listaMaquinasDash" />
                 <datalist id="listaMaquinasDash"></datalist>
@@ -214,7 +212,7 @@
                 <input type="hidden" id="editDocId">
                 <div><label>Data</label><input type="date" id="editData" required /></div>
                 <div><label>Setor</label><select id="editSetor" required><option>Conformação</option><option>Esmaltação</option><option>Embalagem</option><option>Forno Vidrado</option><option>Forno chacote</option></select></div>
-                <div><label>Turno</label><select id="editTurno" required><option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option><option>Turno 2 (5x2)</option></select></div>
+                <div><label>Turno</label><select id="editTurno" required><option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option><option>Turno 2 (5x2)</option><optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup></select></div>
                 <div><label>Operador</label><input type="text" id="editOperador" required /></div>
                 <div><label>Máquina</label><input type="text" id="editMaquina" required /></div>
                 <div><label>Massa</label><select id="editMassa" required><option>Stone</option><option>Faiança</option></select></div>
@@ -239,7 +237,7 @@
                 <div><label>Data Cadastro</label><input type="date" id="editOpData" required></div>
                 <div><label>Nome</label><input type="text" id="editOpNome" required></div>
                 <div><label>Setor</label><select id="editOpSetor" required><option>Conformação</option><option>Esmaltação</option><option>Embalagem</option><option>Forno Vidrado</option><option>Forno chacote</option></select></div>
-                <div><label>Turno</label><select id="editOpTurno" required><option>Comercial</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option><option>Turno 1 (5x2)</option><option>Turno 2 (5x2)</option></select></div>
+                <div><label>Turno</label><select id="editOpTurno" required><option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option><option>Turno 2 (5x2)</option><optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup></select></div>
                 <div class="full" style="text-align: right; margin-top: 10px;">
                     <button type="button" class="secondary" onclick="fecharModal('modalEdicaoOperador')">Cancelar</button>
                     <button type="submit">Salvar Alterações</button>

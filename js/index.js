@@ -605,7 +605,7 @@ window.atualizarDashboard = async function(){
                 labels: Object.keys(turnos), 
                 datasets: [{ 
                     data: Object.values(turnos), 
-                    backgroundColor: ['#0077cc','#28a745','#ff9900','#dc3545','#6c757d','#17a2b8'] 
+                    backgroundColor: ['#0077cc','#28a745','#ff9900','#dc3545','#6c757d','#17a2b8','#6f42c1','#e83e8c','#795548','#20c997','#343a40'] 
                 }] 
             },
             options: { 

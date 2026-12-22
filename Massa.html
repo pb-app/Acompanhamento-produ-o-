@@ -40,8 +40,7 @@
                     <div> <label for="turno">Turno</label> 
                         <select id="turno" required> 
                             <option value="">Selecione um turno</option> 
-                            <option>Comercial</option> <option>Turno 1 (6x2)</option> <option>Turno 2 (6x2)</option> 
-                            <option>Turno 3 (6x2)</option> <option>Turno 4 (6x2)</option> <option>Turno 1 (5x2)</option> <option>Turno 2 (5x2)</option> 
+                            <option>Comercial</option> <option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option> <option>Turno 1 (5x2)</option> <option>Turno 2 (5x2)</option> 
                         </select> 
                     </div>
                    
@@ -110,8 +109,8 @@
                     <div> <label>Turno</label> 
                         <select id="filtroTurno"> 
                             <option value="">Todos os Turnos</option> 
-                            <option>Comercial</option> <option>Turno 1 (6x2)</option> <option>Turno 2 (6x2)</option> 
-                            <option>Turno 3 (6x2)</option> <option>Turno 4 (6x2)</option> <option>Turno 1 (5x2)</option> <option>Turno 2 (5x2)</option> 
+                            <option>Comercial</option> <option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option> <option>Turno 1 (5x2)</option> <option>Turno 2 (5x2)</option> 
+                            <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup> 
                         </select> 
                     </div>
                     <button class="excel-btn" onclick="exportarExcel()">Exportar Excel</button>
@@ -150,7 +149,7 @@
             <div class="filters dashboard-filters">
                 <div><label>Data Início</label><input type="date" id="dashFiltroDataInicio"></div>
                 <div><label>Data Fim</label><input type="date" id="dashFiltroDataFim"></div>
-                <div><label>Turno</label><select id="dashFiltroTurno"><option value="">Todos</option><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></select></div>
+                <div><label>Turno</label><select id="dashFiltroTurno"><option value="">Todos</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup></select></div>
                 <button id="printDashboardBtn" onclick="window.print()" style="background-color: var(--accent);">🖨️ Imprimir</button>
             </div>
 
@@ -170,7 +169,8 @@
                     <h3>Produção Mensal (12 Meses)</h3>
                     <select id="filtroTurnoGraficoMes" style="width: 100%; margin-bottom: 1rem;">
                         <option value="">Todos os Turnos</option>
-                        <option>Comercial</option> <option>Turno 1 (6x2)</option> <option>Turno 2 (6x2)</option> <option>Turno 3 (6x2)</option> <option>Turno 4 (6x2)</option>
+                        <option>Comercial</option> <option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option>
+                        <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
                     </select>
                     <canvas id="barChartMensal"></canvas>
                 </div>
