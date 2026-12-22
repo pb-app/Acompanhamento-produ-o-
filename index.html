@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <script src="js/utils/atualizacao.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -242,15 +243,7 @@
     <script type="module" src="js/index.js"></script>
 
     <script>
-      // 1. Registra o Service Worker imediatamente
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js').then(reg => console.log('SW registrado', reg.scope))
-          .catch(err => console.log('SW falhou', err));
-        });
-      }
-
-      // 2. Lógica Imediata de Instalação (Fora do Module)
+      // 1. Lógica Imediata de Instalação (Fora do Module)
       let deferredPrompt;
       const installModal = document.getElementById('installModal');
       const btnInstalar = document.getElementById('btnInstalarApp');
@@ -267,7 +260,7 @@
           }
       });
 
-      // 3. Ação de clique do botão Instalar
+      // 2. Ação de clique do botão Instalar
       if(btnInstalar) {
           btnInstalar.addEventListener('click', async () => {
               if (deferredPrompt) {
@@ -280,13 +273,13 @@
           });
       }
 
-      // 4. Função global para o botão "Agora não" funcionar no HTML
+      // 3. Função global para o botão "Agora não" funcionar no HTML
       window.fecharModalInstalacao = function() {
           if(installModal) installModal.style.display = 'none';
           localStorage.setItem('dispensouInstalacao', 'sim');
       }
 
-      // 5. Esconde de vez se o usuário instalar com sucesso
+      // 4. Esconde de vez se o usuário instalar com sucesso
       window.addEventListener('appinstalled', () => {
           if(installModal) installModal.style.display = 'none';
           localStorage.setItem('dispensouInstalacao', 'instalado');

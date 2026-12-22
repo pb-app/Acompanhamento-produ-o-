@@ -103,6 +103,16 @@ h2 { font-size: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--b
     .submenu button { font-size: 0.72rem; }
 }
 
+/* --- AVISO DE VERSÃO NOVA --- */
+#avisoAtualizacao {
+    position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%); z-index: 3000;
+    width: max-content; max-width: calc(100% - 2rem);
+    background: #1f7a35; font-family: inherit; font-size: 1rem; padding: 0.9rem 1.4rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+@media print { #avisoAtualizacao { display: none; } }
+
 /* --- FORMULÁRIOS --- */
 form {
     display: grid;
