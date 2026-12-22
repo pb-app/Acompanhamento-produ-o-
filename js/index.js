@@ -170,28 +170,6 @@ async function salvarLancamentoProducao(e) {
 
     try {
         await addDoc(producoesCol, data);
-        
-        // --- LÓGICA NOVA DE ALERTA ---
-        // 1. Calcula a eficiência
-        let eficiencia = 0;
-        if (data.prevista > 0) {
-            eficiencia = (data.realizada / data.prevista) * 100;
-        }
-
-        // 2. Se for menor que 90%, dispara o alerta
-        // (Usamos toFixed(0) para arredondar, ex: 79)
-        if (data.prevista > 0 && eficiencia < 90) {
-            
-            // ATENÇÃO AQUI: Adicionamos data.operador e data.maquina no final
-            enviarAlertaBaixaProducao(
-                data.setor, 
-                data.turno, 
-                eficiencia.toFixed(1), 
-                data.operador, 
-                data.maquina);
-        }
-        // -----------------------------
-
         alert("Lançamento salvo com sucesso no Firebase! ✅");
         window.limparFormulario();
         
@@ -730,42 +708,5 @@ function carregarMaquinas() {
         });
     } else {
         maqSelect.innerHTML = '<option value="">Selecione o setor primeiro</option>';
-    }
-}
-
-// =========================================================
-// FUNÇÃO DE NOTIFICAÇÃO VIA TELEGRAM (ATUALIZADA)
-// =========================================================
-async function enviarAlertaBaixaProducao(setor, turno, eficiencia, operador, maquina) {
-    // SEUS DADOS (Mantenha os que você já tem funcionando)
-    const TELEGRAM_TOKEN = "8470917811:AAFfAASPHXtIAfoEoh7OlGDWMUcqlZVXWJo"; 
-    const CHAT_ID = "-5090707282"; 
-
-    const mensagem = `🚨 *ALERTA DE PRODUÇÃO* 🚨\n\n` +
-                     `📉 *Setor:* ${setor}\n` +
-                     `⚙️ *Máquina:* ${maquina}\n` +  // <--- NOVA LINHA
-                     `👷 *Operador:* ${operador}\n` + // <--- NOVA LINHA
-                     `⏰ *Turno:* ${turno}\n` +
-                     `⚠️ *Eficiência:* ${eficiencia}%\n\n` +
-                     `VERIFIQUE COM O LIDER.`;
-
-    const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
-
-    try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: mensagem,
-                parse_mode: "Markdown"
-            })
-        });
-
-        if (response.ok) console.log("✅ Alerta detalhado enviado!");
-        else console.error("Erro Telegram:", await response.text());
-        
-    } catch (error) {
-        console.error("Falha na conexão Telegram:", error);
     }
 }
