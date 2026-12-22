@@ -17,20 +17,21 @@
     <link rel="stylesheet" href="css/massa.css">
 </head>
 <body>
-    <header><h1>Fábrica de Massa - Lançamento</h1></header>
-
-    <div class="nav-container">
-        <a href="index.html" class="back-link">❮ Voltar para Produção Cerâmica</a>
-    </div>
+    <header class="topo">
+        <h1>Acompanhamento de Produção</h1>
+        <nav class="menu-principal" aria-label="Áreas do app">
+            <a href="index.html">Produção</a>
+            <a href="Massa.html" class="active" aria-current="page">Massa</a>
+        </nav>
+    </header>
 
     <div class="container">
-        <button id="openConfigBtn" title="Configurações de Pesos e Metas">⚙️</button>
-        
-        <div class="tab-nav">
-            <button class="tab-link active" onclick="showTab('producao')">Lançamentos</button>
-            <button class="tab-link" onclick="showTab('pesagem')">Pesagem</button>
-            <button class="tab-link" onclick="showTab('dashboard')">Dashboard</button>
-        </div>
+        <nav class="submenu" aria-label="Telas da Fábrica de Massa">
+            <button type="button" class="active" data-tab="producao" onclick="showTab('producao')">Lançamentos</button>
+            <button type="button" data-tab="pesagem" onclick="showTab('pesagem')">Pesagem</button>
+            <button type="button" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+            <button type="button" id="openConfigBtn" title="Configurações de Pesos e Metas" aria-label="Configurações de Pesos e Metas">⚙️</button>
+        </nav>
 
         <div id="tabProducao" class="tab-content active">
             <section>

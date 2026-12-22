@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 window.mostrarPagina = function(pg){
     document.querySelectorAll("section").forEach(s => s.style.display="none");
     document.getElementById(pg).style.display="block";
-    document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
+    document.querySelectorAll(".submenu button").forEach(a => a.classList.remove("active"));
     
     // Ajuste seguro para o seletor do link
     const mapLinks = { 'lancamento': 'linkLanc', 'operadores': 'linkOper', 'historico': 'linkHist', 'dashboard': 'linkDash' };

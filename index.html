@@ -20,21 +20,6 @@
 
     <style>
         /* Estilos específicos deste Dashboard que não estão no global */
-        .nav {
-            display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center;
-            margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);
-        }
-        .nav a {
-            background-color: var(--primary); color: white; text-decoration: none;
-            font-weight: 500; padding: 0.3rem 0.7rem; font-size: 0.85rem;
-            border-radius: 8px; transition: background-color 0.2s, transform 0.2s;
-            text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .nav a:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
-        .nav a.active { background-color: var(--primary-dark); font-weight: 700; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); transform: translateY(1px); }
-        .nav a[href="Massa.html"] { background-color: var(--success); }
-        .nav a[href="Massa.html"]:hover { background-color: #218838; }
-
         /* Gráficos */
         .charts-container { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
         @media (min-width: 900px) { .charts-container { grid-template-columns: 1fr 1fr; } }
@@ -56,22 +41,21 @@
     </style>
 </head>
 <body>
-    <header><h1>Acompanhamento de Produção</h1></header>
+    <header class="topo">
+        <h1>Acompanhamento de Produção</h1>
+        <nav class="menu-principal" aria-label="Áreas do app">
+            <a href="index.html" class="active" aria-current="page">Produção</a>
+            <a href="Massa.html">Massa</a>
+        </nav>
+    </header>
 
     <div class="container">
-        <div class="nav" style="margin-bottom: 10px; border-bottom: none; padding-bottom: 0;">
-            <a href="index.html" style="font-weight: 700; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">Início</a>
-            <a href="Retorno.html" style="font-weight: 700; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">Controle de Retorno</a>
-            <a href="Massa.html" style="font-weight: 700; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);">Fábrica de Massa</a>
-            
-        </div>
-
-        <div class="nav" style="gap: 0.2rem; transform: scale(0.9);">
-            <a href="#" id="linkLanc" class="active" onclick="mostrarPagina('lancamento')">Lançamento</a>
-            <a href="#" id="linkOper" onclick="mostrarPagina('operadores')">Operadores</a>
-            <a href="#" id="linkHist" onclick="mostrarPagina('historico')">Histórico</a>
-            <a href="#" id="linkDash" onclick="mostrarPagina('dashboard')">Dashboard</a>
-        </div>
+        <nav class="submenu" aria-label="Telas de Produção">
+            <button type="button" id="linkLanc" class="active" onclick="mostrarPagina('lancamento')">Lançamento</button>
+            <button type="button" id="linkOper" onclick="mostrarPagina('operadores')">Operadores</button>
+            <button type="button" id="linkHist" onclick="mostrarPagina('historico')">Histórico</button>
+            <button type="button" id="linkDash" onclick="mostrarPagina('dashboard')">Dashboard</button>
+        </nav>
 
         <section id="lancamento">
             <h2>Lançamento de Produção</h2>
