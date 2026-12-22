@@ -1,5 +1,5 @@
 // MUDANÇA 1: Alteramos para v2 para forçar atualização
-const CACHE_NAME = 'producao-app-v12.13';
+const CACHE_NAME = 'producao-app-v12.14';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './js/massa.js',
   './js/config/firebase.js',
   './js/utils/helpers.js',
+  './js/utils/atualizacao.js',
   './manifest.json',
   './icons/icon-180x180.png' 
 ];
@@ -26,7 +27,8 @@ self.addEventListener('install', (event) => {
 
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      // 'reload' busca direto do servidor, para não guardar arquivo antigo na versão nova
+      return cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' })));
     })
   );
 });

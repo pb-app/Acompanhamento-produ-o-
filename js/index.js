@@ -7,8 +7,9 @@ import {
 
 // VARIÁVEIS GLOBAIS
 const ITENS_POR_PAGINA = 30;
-let ultimoDocumentoVisivel = null;
-let primeiroDocumentoStack = [null];
+const LOTE_COM_FILTRO = 300;
+let cursoresPagina = [null]; // cursoresPagina[n] = último registro mostrado antes da página n+1
+let buscaAtual = 0;
 let paginaAtual = 1;
 let filtroAtual = null;
 let pieChart = null; 
@@ -281,7 +282,7 @@ window.filtrarHistorico = function(){
         maquina: document.getElementById("filtroMaquina").value,
         refCpb: document.getElementById("filtroRefCpb").value
     };
-    paginaAtual = 1; ultimoDocumentoVisivel = null; primeiroDocumentoStack = [null];
+    paginaAtual = 1; cursoresPagina = [null];
     atualizarTabela(filtroAtual);
 }
 
@@ -289,54 +290,67 @@ window.buscarTodos = function(){
     // Limpa inputs
     ['filtroDataInicio','filtroDataFim','filtroSetor','filtroTurno','filtroMaquina','filtroRefCpb']
         .forEach(id => document.getElementById(id).value = "");
-    filtroAtual = null; paginaAtual = 1; ultimoDocumentoVisivel = null; primeiroDocumentoStack = [null];
+    filtroAtual = null; paginaAtual = 1; cursoresPagina = [null];
     atualizarTabela(null);
 }
 
-async function atualizarTabela(filtro, direcao = null) {
-    const tbody = document.querySelector("#tabelaHistorico tbody");
-    tbody.innerHTML = `<tr><td colspan="6">Carregando dados...</td></tr>`;
+// Filtros que o banco não aplica (só a data vai na consulta)
+function passaNoFiltro(r, filtro) {
+    const contem = (valor, busca) => !busca.trim() || String(valor || '').toLowerCase().includes(busca.trim().toLowerCase());
+    return (!filtro.setor || r.setor === filtro.setor) &&
+        (!filtro.turno || r.turno === filtro.turno) &&
+        contem(r.maquina, filtro.maquina) &&
+        contem(r.refCpb, filtro.refCpb);
+}
 
-    let queryConstraints = [];
-    if (filtro && filtro.dataInicio) queryConstraints.push(where("data", ">=", filtro.dataInicio));
-    if (filtro && filtro.dataFim) queryConstraints.push(where("data", "<=", filtro.dataFim));
-    queryConstraints.push(orderBy("data", "desc"), orderBy("timestamp", "desc"));
-    
-    if (direcao === 'proxima' && ultimoDocumentoVisivel) {
-        queryConstraints.push(startAfter(ultimoDocumentoVisivel));
-    } else if (direcao === 'anterior') {
-        primeiroDocumentoStack.pop();
-        const cursorAnterior = primeiroDocumentoStack[primeiroDocumentoStack.length - 1];
-        if(cursorAnterior) queryConstraints.push(startAfter(cursorAnterior));
+// Busca em lotes até completar a página, para o filtro valer sobre todos os lançamentos
+// do período e não só sobre os 30 primeiros. Pede 1 a mais para saber se há próxima página.
+async function buscarPagina(filtro, cursor) {
+    const base = [];
+    if (filtro && filtro.dataInicio) base.push(where("data", ">=", filtro.dataInicio));
+    if (filtro && filtro.dataFim) base.push(where("data", "<=", filtro.dataFim));
+    base.push(orderBy("data", "desc"), orderBy("timestamp", "desc"));
+
+    const filtraAqui = filtro && [filtro.setor, filtro.turno, filtro.maquina, filtro.refCpb].some(v => v.trim());
+    const tamanhoLote = filtraAqui ? LOTE_COM_FILTRO : ITENS_POR_PAGINA + 1;
+    const encontrados = [];
+
+    while (encontrados.length <= ITENS_POR_PAGINA) {
+        const lote = [...base];
+        if (cursor) lote.push(startAfter(cursor));
+        lote.push(limit(tamanhoLote));
+        const { docs } = await getDocs(query(producoesCol, ...lote));
+        encontrados.push(...(filtraAqui ? docs.filter(d => passaNoFiltro(d.data(), filtro)) : docs));
+        if (docs.length < tamanhoLote) break;
+        cursor = docs[docs.length - 1];
     }
-    queryConstraints.push(limit(ITENS_POR_PAGINA));
-    
+    return { documentos: encontrados.slice(0, ITENS_POR_PAGINA), temProxima: encontrados.length > ITENS_POR_PAGINA };
+}
+
+async function atualizarTabela(filtro) {
+    const tbody = document.querySelector("#tabelaHistorico tbody");
+    const btnAnterior = document.getElementById('btnAnterior');
+    const btnProxima = document.getElementById('btnProxima');
+    tbody.innerHTML = `<tr><td colspan="6">Carregando dados...</td></tr>`;
+    btnAnterior.disabled = btnProxima.disabled = true;
+    const estaBusca = ++buscaAtual;
+
     try {
-        const q = query(producoesCol, ...queryConstraints);
-        const querySnapshot = await getDocs(q);
-        const documentos = querySnapshot.docs;
+        const { documentos, temProxima } = await buscarPagina(filtro, cursoresPagina[paginaAtual - 1]);
+        if (estaBusca !== buscaAtual) return; // outra busca começou depois desta
 
-        // Filtragem no cliente para campos que não estão no índice composto simples
-        let filtrados = documentos.map(doc => ({ id: doc.id, ...doc.data() }));
-        if (filtro) {
-            filtrados = filtrados.filter(r =>
-                (!filtro.setor || r.setor === filtro.setor) &&
-                (!filtro.turno || r.turno === filtro.turno) &&
-                (!filtro.maquina || (r.maquina && r.maquina.toLowerCase().includes(filtro.maquina.toLowerCase()))) &&
-                (!filtro.refCpb || (r.refCpb && r.refCpb.toLowerCase().includes(filtro.refCpb.toLowerCase())))
-            );
-        }
+        cursoresPagina[paginaAtual] = documentos[documentos.length - 1];
+        document.getElementById('infoPagina').textContent = `Página ${paginaAtual}`;
+        btnAnterior.disabled = (paginaAtual === 1);
+        btnProxima.disabled = !temProxima;
 
+        const filtrados = documentos.map(doc => ({ id: doc.id, ...doc.data() }));
         tbody.innerHTML = "";
         if (filtrados.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6">${paginaAtual > 1 ? 'Fim dos resultados.' : 'Nenhum registro encontrado.'}</td></tr>`;
-            document.getElementById('btnProxima').disabled = true;
+            tbody.innerHTML = `<tr><td colspan="6">Nenhum registro encontrado.</td></tr>`;
             return;
         }
 
-        if(direcao === 'proxima') primeiroDocumentoStack.push(documentos[0]);
-        ultimoDocumentoVisivel = documentos[documentos.length - 1];
-        
         filtrados.forEach((r, index) => {
             const prev = parseFloat(r.prevista) || 0;
             const real = parseFloat(r.realizada) || 0;
@@ -372,18 +386,15 @@ async function atualizarTabela(filtro, direcao = null) {
             tbody.appendChild(trDetalhes);
         });
 
-        document.getElementById('infoPagina').textContent = `Página ${paginaAtual}`;
-        document.getElementById('btnAnterior').disabled = (paginaAtual === 1);
-        document.getElementById('btnProxima').disabled = (documentos.length < ITENS_POR_PAGINA);
-
     } catch (error) {
+       if (estaBusca !== buscaAtual) return;
        console.error("Erro busca: ", error);
        tbody.innerHTML=`<tr><td colspan='6'>Erro ao carregar dados.</td></tr>`;
     }
 }
 
-window.proximaPagina = function() { paginaAtual++; atualizarTabela(filtroAtual, 'proxima'); }
-window.paginaAnterior = function() { if (paginaAtual > 1) { paginaAtual--; atualizarTabela(filtroAtual, 'anterior'); } }
+window.proximaPagina = function() { paginaAtual++; atualizarTabela(filtroAtual); }
+window.paginaAnterior = function() { if (paginaAtual > 1) { paginaAtual--; atualizarTabela(filtroAtual); } }
 
 // --- EDIÇÃO E DELEÇÃO ---
 window.deletarRegistro = async function(docId) {
@@ -494,11 +505,7 @@ window.exportarExcel = async function() {
 
     try {
         const snap = await getDocs(q);
-        const filtrados = snap.docs.map(d=>d.data()).filter(r => 
-            (!filtro.setor || r.setor === filtro.setor) &&
-            (!filtro.turno || r.turno === filtro.turno) &&
-            (!filtro.maquina || (r.maquina && r.maquina.toLowerCase().includes(filtro.maquina.toLowerCase())))
-        );
+        const filtrados = snap.docs.map(d=>d.data()).filter(r => passaNoFiltro(r, filtro));
         
         if (filtrados.length === 0) return alert("Nenhum dado encontrado para exportar.");
 
