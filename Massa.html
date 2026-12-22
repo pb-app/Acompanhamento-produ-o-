@@ -105,17 +105,19 @@
             
             <section class="history-section">
                 <h2>Histórico de Produção</h2>
-                <div class="filters">
-                    <div> <label>Data Início</label> <input type="date" id="filtroDataInicio"> </div> 
-                    <div> <label>Data Fim</label> <input type="date" id="filtroDataFim"> </div> 
-                    <div> <label>Turno</label> 
+                <div class="filtros">
+                    <div> <label for="filtroDataInicio">Data Início</label> <input type="date" id="filtroDataInicio"> </div> 
+                    <div> <label for="filtroDataFim">Data Fim</label> <input type="date" id="filtroDataFim"> </div> 
+                    <div> <label for="filtroTurno">Turno</label> 
                         <select id="filtroTurno"> 
-                            <option value="">Todos os Turnos</option> 
+                            <option value="">Todos</option> 
                             <option>Comercial</option> <option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option> <option>Turno 1 (5x2)</option> <option>Turno 2 (5x2)</option> 
                             <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup> 
                         </select> 
                     </div>
-                    <button class="excel-btn" onclick="exportarExcel()">Exportar Excel</button>
+                    <div class="filtros-acoes">
+                        <button type="button" class="secondary" onclick="exportarExcel()">Exportar Excel</button>
+                    </div>
                 </div>
                 <table>
                     <thead><tr><th></th><th>Data</th><th>Turno</th><th>% FT</th><th>% Palete</th><th>Retrabalho (kg)</th></tr></thead>
@@ -148,11 +150,13 @@
 
         <div id="tabDashboard" class="tab-content">
             <h2>Dashboard de Produção</h2>
-            <div class="filters dashboard-filters">
-                <div><label>Data Início</label><input type="date" id="dashFiltroDataInicio"></div>
-                <div><label>Data Fim</label><input type="date" id="dashFiltroDataFim"></div>
-                <div><label>Turno</label><select id="dashFiltroTurno"><option value="">Todos</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup></select></div>
-                <button id="printDashboardBtn" onclick="window.print()" style="background-color: var(--accent);">🖨️ Imprimir</button>
+            <div class="filtros">
+                <div><label for="dashFiltroDataInicio">Data Início</label><input type="date" id="dashFiltroDataInicio"></div>
+                <div><label for="dashFiltroDataFim">Data Fim</label><input type="date" id="dashFiltroDataFim"></div>
+                <div><label for="dashFiltroTurno">Turno</label><select id="dashFiltroTurno"><option value="">Todos</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup></select></div>
+                <div class="filtros-acoes">
+                    <button type="button" id="printDashboardBtn" class="secondary" onclick="window.print()">Imprimir</button>
+                </div>
             </div>
 
             <div class="kpi-grid">

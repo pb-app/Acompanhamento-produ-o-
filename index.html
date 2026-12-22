@@ -122,25 +122,45 @@
         <section id="historico" style="display:none">
             <h2>Histórico</h2>
             <div class="filtros">
-                <input type="date" id="filtroDataInicio" placeholder="Data Início" />
-                <input type="date" id="filtroDataFim" placeholder="Data Fim" />
-                <select id="filtroSetor">
-                    <option value="">Todos os Setores</option>
-                    <option>Conformação</option><option>Esmaltação</option><option>Embalagem</option>
-                    <option>Forno Vidrado</option><option>Forno chacote</option>
-                </select>
-                <select id="filtroTurno">
-                    <option value="">Todos os Turnos</option>
-                    <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
-                    <option>Turno 2 (5x2)</option>
-                    <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
-                </select>
-                <input type="text" id="filtroMaquina" placeholder="Máquina..." list="listaMaquinasFiltro" />
-                <datalist id="listaMaquinasFiltro"></datalist>
-                <input type="text" id="filtroRefCpb" placeholder="Ref/CPB..." />
-                <button onclick="filtrarHistorico()">Filtrar</button>
-                <button class="secondary" onclick="buscarTodos()">Mostrar todos</button>
-                <button style="background:green;" onclick="exportarExcel()">Exportar Excel</button>
+                <div>
+                    <label for="filtroDataInicio">Data início</label>
+                    <input type="date" id="filtroDataInicio" />
+                </div>
+                <div>
+                    <label for="filtroDataFim">Data fim</label>
+                    <input type="date" id="filtroDataFim" />
+                </div>
+                <div>
+                    <label for="filtroSetor">Setor</label>
+                    <select id="filtroSetor">
+                        <option value="">Todos</option>
+                        <option>Conformação</option><option>Esmaltação</option><option>Embalagem</option>
+                        <option>Forno Vidrado</option><option>Forno chacote</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filtroTurno">Turno</label>
+                    <select id="filtroTurno">
+                        <option value="">Todos</option>
+                        <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
+                        <option>Turno 2 (5x2)</option>
+                        <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label for="filtroMaquina">Máquina</label>
+                    <input type="text" id="filtroMaquina" placeholder="Todas" list="listaMaquinasFiltro" />
+                    <datalist id="listaMaquinasFiltro"></datalist>
+                </div>
+                <div>
+                    <label for="filtroRefCpb">Referência/CPB</label>
+                    <input type="text" id="filtroRefCpb" placeholder="Todas" />
+                </div>
+                <div class="filtros-acoes">
+                    <button type="button" onclick="filtrarHistorico()">Filtrar</button>
+                    <button type="button" class="secondary" onclick="buscarTodos()">Mostrar todos</button>
+                    <button type="button" class="secondary" onclick="exportarExcel()">Exportar Excel</button>
+                </div>
             </div>
             <table id="tabelaHistorico">
                 <thead><tr><th></th><th>Data</th><th>Setor</th><th>Máquina</th><th>% Efic.</th><th>% Perda</th></tr></thead>
@@ -156,24 +176,47 @@
         <section id="dashboard" style="display:none">
             <h2>Dashboard</h2>
             <div class="filtros">
-                <input type="date" id="dashFiltroDataInicio" placeholder="Data Início" />
-                <input type="date" id="dashFiltroDataFim" placeholder="Data Fim" />
-                <select id="dashFiltroSetor">
-                    <option value="">Todos os Setores</option>
-                    <option>Conformação</option><option>Esmaltação</option><option>Embalagem</option>
-                    <option>Forno Vidrado</option><option>Forno chacote</option>
-                </select>
-                <select id="dashFiltroTurno">
-                    <option value="">Todos os Turnos</option>
-                    <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
-                    <option>Turno 2 (5x2)</option>
-                    <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
-                </select>
-                <input type="text" id="dashFiltroMaquina" placeholder="Máquina..." list="listaMaquinasDash" />
-                <datalist id="listaMaquinasDash"></datalist>
-                <input type="text" id="dashFiltroRefCpb" placeholder="Ref/CPB..."/>
-                <input type="text" id="dashFiltroOperador" placeholder="Operador..." />
-                <button onclick="atualizarDashboard()">Aplicar Filtro</button>
+                <div>
+                    <label for="dashFiltroDataInicio">Data início</label>
+                    <input type="date" id="dashFiltroDataInicio" />
+                </div>
+                <div>
+                    <label for="dashFiltroDataFim">Data fim</label>
+                    <input type="date" id="dashFiltroDataFim" />
+                </div>
+                <div>
+                    <label for="dashFiltroSetor">Setor</label>
+                    <select id="dashFiltroSetor">
+                        <option value="">Todos</option>
+                        <option>Conformação</option><option>Esmaltação</option><option>Embalagem</option>
+                        <option>Forno Vidrado</option><option>Forno chacote</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dashFiltroTurno">Turno</label>
+                    <select id="dashFiltroTurno">
+                        <option value="">Todos</option>
+                        <option>Comercial</option><option>Turno 1A</option><option>Turno 1B</option><option>Turno 2C</option><option>Turno 2D</option><option>Turno 1 (5x2)</option>
+                        <option>Turno 2 (5x2)</option>
+                        <optgroup label="Turnos antigos"><option>Turno 1 (6x2)</option><option>Turno 2 (6x2)</option><option>Turno 3 (6x2)</option><option>Turno 4 (6x2)</option></optgroup>
+                    </select>
+                </div>
+                <div>
+                    <label for="dashFiltroMaquina">Máquina</label>
+                    <input type="text" id="dashFiltroMaquina" placeholder="Todas" list="listaMaquinasDash" />
+                    <datalist id="listaMaquinasDash"></datalist>
+                </div>
+                <div>
+                    <label for="dashFiltroRefCpb">Referência/CPB</label>
+                    <input type="text" id="dashFiltroRefCpb" placeholder="Todas"/>
+                </div>
+                <div>
+                    <label for="dashFiltroOperador">Operador</label>
+                    <input type="text" id="dashFiltroOperador" placeholder="Todos" />
+                </div>
+                <div class="filtros-acoes">
+                    <button type="button" onclick="atualizarDashboard()">Aplicar filtro</button>
+                </div>
             </div>
             <h3>Resumo Geral da Produção (Filtros Aplicados)</h3>
             <div class="kpis" id="kpisResumo">
