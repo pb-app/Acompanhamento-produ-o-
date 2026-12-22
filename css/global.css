@@ -142,6 +142,41 @@ input:focus, select:focus, textarea:focus {
 textarea { min-height: 80px; resize: vertical; }
 .full-width, .full { grid-column: 1 / -1; }
 
+/* --- PAINEL DE FILTROS (Histórico e Dashboard) --- */
+.filtros {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem; align-items: end; margin-bottom: 1.5rem; padding: 1rem;
+    background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 12px;
+}
+.filtros > div { min-width: 0; }
+.filtros label { margin-bottom: 0.3rem; }
+
+/* Mesma altura, cor e letra em todos os campos; sem o visual próprio de cada celular */
+.filtros input, .filtros select {
+    -webkit-appearance: none; appearance: none;
+    height: 46px; min-width: 0; padding: 0 0.75rem; margin: 0;
+    background-color: var(--card-bg); color: var(--text-dark);
+    font-family: inherit; font-size: 1rem; line-height: normal; text-align: left;
+}
+.filtros select {
+    padding-right: 2rem; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235b6b7b' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.75rem center;
+}
+.filtros input::placeholder { color: var(--text-dark); opacity: 1; }
+.filtros input::-webkit-date-and-time-value { text-align: left; }
+
+.filtros-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.filtros-acoes button { min-height: 46px; padding: 0 1.25rem; font-family: inherit; box-shadow: none; }
+
+@media (max-width: 600px) {
+    .filtros { grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0.75rem; }
+    .filtros input, .filtros select { padding-left: 0.6rem; }
+    .filtros input[type="date"] { padding-right: 0.4rem; font-size: 0.95rem; }
+    .filtros-acoes button { flex: 1 1 0; padding: 0 0.5rem; }
+    .filtros-acoes button:not(.secondary) { flex-basis: 100%; }
+}
+
 /* --- BOTÕES --- */
 button {
     background: var(--primary); color: white; border: none;

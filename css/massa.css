@@ -21,6 +21,8 @@
 .palete-peso-total { font-weight: bold; font-size: 0.9rem; color: var(--text-dark); }
 #kgPalete { background-color: var(--primary-light); font-weight: bold; color: var(--primary); }
 
+.history-section { margin-top: 2.5rem; }
+
 /* --- BOTÃO DE CONFIGURAÇÃO --- */
 .submenu #openConfigBtn { flex: 0 0 auto; font-size: 1.3rem; padding: 0.4rem 0.6rem; }
 
@@ -39,7 +41,7 @@
 .kpi-card.efficiency .value.bad { color: var(--danger); }
 
 .chart-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
     gap: 1.5rem;
 }
 .chart-container {
@@ -55,7 +57,7 @@
 /* --- ESTILOS DE IMPRESSÃO --- */
 @media print {
     body { background: #fff !important; }
-    header, .submenu, #tabProducao, #tabPesagem, .filters, .form-actions, button { display: none !important; }
+    header, .submenu, #tabProducao, #tabPesagem, .filtros, .form-actions, button { display: none !important; }
     .tab-content, #tabDashboard { display: block !important; }
     .container { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
     .chart-container { page-break-inside: avoid; border: 1px solid #ddd !important; }

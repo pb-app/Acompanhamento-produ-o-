@@ -230,21 +230,6 @@ async function salvarProducaoMassa(event) {
     try {
         await addDoc(massaCol, novoRegistro);
         
-        // Lógica de Alerta (Mantém igual)
-        const metaFT = appConfig.metaKgFT || 1;
-        const metaPalete = appConfig.metaKgPalete || 1;
-        const eficFT = (kgCalculado / metaFT) * 100;
-        const eficPalete = (kgPaleteReal / metaPalete) * 100;
-
-        if (eficFT < 66 || eficPalete < 70) {
-             enviarAlertaMassa(
-                document.getElementById('turno').value,
-                eficFT.toFixed(1),
-                eficPalete.toFixed(1),
-                document.getElementById('observacao').value
-            );
-        }
-
         alert('Produção lançada com sucesso! ✅');
         renderizarHistorico();
         
@@ -626,37 +611,4 @@ async function gerarGraficoProducaoMensal() {
             }
         });
     } catch (error) { console.error("Erro Gráfico Mensal:", error); }
-}
-// =========================================================
-// NOTIFICAÇÃO TELEGRAM - FÁBRICA DE MASSA
-// =========================================================
-async function enviarAlertaMassa(turno, eficFT, eficPalete, observacao) {
-    // SEUS DADOS
-    const TELEGRAM_TOKEN = "8470917811:AAFfAASPHXtIAfoEoh7OlGDWMUcqlZVXWJo"; 
-    const CHAT_ID = "-5090707282"; 
-
-    // Mensagem personalizada para Massa
-    const mensagem = `🚨 *ALERTA FÁBRICA DE MASSA* 🚨\n\n` +
-                     `⏰ *Turno:* ${turno}\n` +
-                     `📉 *Efic. Filtro:* ${eficFT}%\n` +
-                     `📉 *Efic. Palete:* ${eficPalete}%\n` +
-                     `📝 *Obs:* ${observacao || "Sem observação"}\n\n` +
-                     `VERIFIQUE COM O TURNO.`;
-
-    const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
-
-    try {
-        await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: mensagem,
-                parse_mode: "Markdown"
-            })
-        });
-        console.log("✅ Alerta de Massa enviado!");
-    } catch (error) {
-        console.error("Erro Telegram:", error);
-    }
 }
