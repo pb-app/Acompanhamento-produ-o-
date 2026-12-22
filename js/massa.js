@@ -46,11 +46,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 // --- FUNÇÕES DE NAVEGAÇÃO UI (Globais para onclick HTML) ---
 window.showTab = function(tabName) {
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-    document.querySelectorAll('.tab-link').forEach(link => link.classList.remove('active'));
+    document.querySelectorAll('.submenu [data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
     document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.add('active');
-    // Adiciona classe active ao botão clicado (event.target precisa ser capturado ou passado, mas aqui simplificamos)
-    const btn = Array.from(document.querySelectorAll('.tab-link')).find(b => b.textContent.toLowerCase().includes(tabName.substr(0,4)));
-    if(btn) btn.classList.add('active');
 }
 
 window.openConfigModal = function() {

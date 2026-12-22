@@ -51,6 +51,58 @@ h2 { font-size: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--b
     position: relative;
 }
 
+/* --- MENUS DO TOPO (iguais em todas as telas) --- */
+.topo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.75rem 1.5rem; text-align: left;
+    padding: 0.9rem max(1.25rem, calc((100% - 1100px) / 2));
+}
+.topo h1 { margin: 0; font-size: 1.35rem; }
+
+/* 1º nível: áreas do app */
+.menu-principal {
+    display: flex; gap: 0.25rem; padding: 0.25rem;
+    background: var(--primary-dark); border-radius: 10px;
+}
+.menu-principal a {
+    flex: 1; padding: 0.55rem 1.25rem; border-radius: 8px; text-align: center;
+    color: white; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+.menu-principal a:hover { background: rgba(255,255,255,0.15); }
+.menu-principal a.active { background: white; color: var(--primary-dark); }
+
+/* 2º nível: telas da área aberta */
+.submenu {
+    display: flex; margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.submenu button {
+    background: none; box-shadow: none; border-radius: 0; color: #5b6b7b;
+    padding: 0.75rem 1.25rem; margin-bottom: -1px; font-family: inherit;
+    font-size: 1rem; font-weight: 500; border-bottom: 3px solid transparent;
+}
+.submenu button:hover { background: var(--primary-light); color: var(--primary-dark); transform: none; box-shadow: none; }
+.submenu button.active { color: var(--primary-dark); font-weight: 700; border-bottom-color: var(--primary); }
+.submenu #openConfigBtn { margin-left: auto; }
+
+.menu-principal a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.submenu button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+@media (max-width: 600px) {
+    .topo { padding: 0.75rem 1rem; }
+    .topo h1 { width: 100%; font-size: 1.1rem; text-align: center; }
+    .menu-principal { width: 100%; }
+    .menu-principal a { padding: 0.6rem 0.25rem; }
+    .container { margin: 1rem auto; padding: 1rem; }
+    .submenu button { flex: 1 1 auto; padding: 0.8rem 0.2rem; font-size: 0.85rem; }
+}
+
+/* Celulares bem estreitos */
+@media (max-width: 350px) {
+    .submenu button { font-size: 0.72rem; }
+}
+
 /* --- FORMULÁRIOS --- */
 form {
     display: grid;
